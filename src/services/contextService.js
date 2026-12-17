@@ -40,7 +40,6 @@ const defaultServices = {
  */
 export function setService(key, instance) {
     if (services.has(key)) {
-        console.warn(`Service with key '${key}' is already registered.`);
         return;
     }
     services.set(key, instance);
@@ -57,7 +56,6 @@ const defaultNotifiedServices = {};
 export function getService(key) {
     if (!services.has(key)) {
         if (!defaultNotifiedServices[key]) {
-            console.warn(`Service with key '${key}' is not registered. Using default service.`);
             defaultNotifiedServices[key] = true;
         }
         return defaultServices[key] || null;
