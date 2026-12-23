@@ -1,6 +1,6 @@
 {
     "name": "@arpadroid/context",
-    "version": "0.0.2",
+    "version": "0.0.3",
     "description": "Browser-global service registry with typed access and fallback services",
     "main": "./dist/arpadroid-context.js",
     "types": "./dist/@types/types.compiled.d.ts",
