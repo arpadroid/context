@@ -1,6 +1,8 @@
-export type ServiceInstanceType = SettableType | unknown;
+import type { ServicesInterface } from './services/contextService.types.js';
 
-export type ServicesKeyType = 'router' | 'apiService';
+export type ServiceInstanceType<Key extends ServicesKeyType = ServicesKeyType> = ServicesInterface[Key];
+
+export type ServicesKeyType = keyof ServicesInterface;
 
 export type SettableType<T = unknown> = T & {
     [key: string]: unknown;

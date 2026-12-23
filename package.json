@@ -1,21 +1,43 @@
 {
     "name": "@arpadroid/context",
     "version": "1.0.0",
-    "description": "Provides a global context with global services for other web components, and fallbacks for when the services are not available.",
+    "description": "Browser-global service registry with typed access and fallback services",
+    "main": "./dist/arpadroid-context.js",
+    "types": "./dist/@types/types.compiled.d.ts",
     "exports": {
+        "./arpadroid.config": "./src/arpadroid.config.js",
         ".": {
             "types": "./dist/@types/types.compiled.d.ts",
             "import": "./dist/arpadroid-context.js"
         }
     },
-    "types": "./dist/@types/types.compiled.d.ts",
     "type": "module",
+    "sideEffects": true,
+    "files": [
+        "dist/arpadroid-context.js",
+        "dist/@types/",
+        "!dist/@types/**/*.js",
+        "!dist/@types/arpadroid.config.*",
+        "!dist/@types/rollup.config.*",
+        "!dist/@types/**/*.test.d.ts",
+        "!dist/@types/**/*.test.d.ts.map",
+        "src/arpadroid.config.js",
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE"
+    ],
     "scripts": {
         "build": "arpadroid-build --minify",
         "clean": "arpadroid-clean",
+        "lint": "arpadroid-lint src",
         "test": "arpadroid-test --jest",
         "check:types": "arpadroid-check-types",
+        "prepublishOnly": "npm run build && npm run check:types && npm run lint && npm test",
         "initialize": "arpadroid-initialize"
+    },
+    "engines": {
+        "node": ">=22.22.0",
+        "npm": ">=10.9.3"
     },
     "repository": {
         "type": "git",
@@ -27,8 +49,12 @@
         "services",
         "context"
     ],
-    "author": "Andres Vaquero @arpadroid <web.andresvaquero@gmail.com>",
+    "author": "Andres Vaquero / @arpadroid",
     "license": "MIT",
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org/"
+    },
     "bugs": {
         "url": "https://github.com/arpadroid/context/issues"
     },

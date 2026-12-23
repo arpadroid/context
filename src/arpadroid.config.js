@@ -1,7 +1,10 @@
 const config = {
     deps: [],
     buildType: 'library',
-    buildTypes: true
+    buildTypes: true,
+    jest: {
+        environment: 'jsdom'
+    }
 };
 
 export default config;

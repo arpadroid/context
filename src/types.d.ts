@@ -1,4 +1,2 @@
-import '@arpadroid/module/types';
-
-export { ServiceInstanceType, ServicesKeyType } from './common.types';
-export { ApiInterface, RouterInterface } from './services/contextService.types';
+export { ServiceInstanceType, ServicesKeyType } from './common.types.js';
+export { ApiInterface, RouterInterface } from './services/contextService.types.js';

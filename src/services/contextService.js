@@ -1,8 +1,8 @@
 /**
- * @typedef {import('./contextService.types').RouterInterface} RouterInterface
- * @typedef {import('./contextService.types').ServicesInterface} ServicesInterface
- * @typedef {import('../types').ServiceInstanceType} ServiceInstanceType
- * @typedef {import('../types').ServicesKeyType} ServicesKeyType
+ * @typedef {import('./contextService.types.js').RouterInterface} RouterInterface
+ * @typedef {import('./contextService.types.js').ServicesInterface} ServicesInterface
+ * @typedef {import('../types.js').ServiceInstanceType} ServiceInstanceType
+ * @typedef {import('../types.js').ServicesKeyType} ServicesKeyType
  */
 
 // !window && (window = {});
@@ -22,8 +22,7 @@ const defaultServices = {
     router: {
         go: path => {
             console.warn(`Default router: navigating to ${path}`);
-            // eslint-disable-next-line xss/no-location-href-assign
-            window.location.href = path;
+            window.location.assign(path);
             return Promise.resolve(path);
         },
         getRoute: () => window.location.href,
@@ -35,8 +34,9 @@ const defaultServices = {
 
 /**
  * Registers a service in the context.
- * @param {ServicesKeyType} key - Unique key for the service.
- * @param {ServiceInstanceType} instance - The service instance.
+ * @template {ServicesKeyType} Key
+ * @param {Key} key - Selects the service contract to register.
+ * @param {ServicesInterface[Key]} instance - Implementation stored for the selected contract.
  */
 export function setService(key, instance) {
     if (services.has(key)) {
@@ -50,8 +50,9 @@ const defaultNotifiedServices = {};
 
 /**
  * Retrieves a service from the context. If not registered, falls back to the default service.
- * @param {ServicesKeyType} key - Unique key for the service.
- * @returns {ServiceInstanceType} - The registered service instance or the default implementation.
+ * @template {ServicesKeyType} Key
+ * @param {Key} key - Selects the service contract to retrieve.
+ * @returns {ServicesInterface[Key]} - The registered implementation or the matching fallback.
  */
 export function getService(key) {
     if (!services.has(key)) {
