@@ -1,6 +1,6 @@
 {
     "name": "@arpadroid/context",
-    "version": "1.0.0",
+    "version": "0.0.2",
     "description": "Browser-global service registry with typed access and fallback services",
     "main": "./dist/arpadroid-context.js",
     "types": "./dist/@types/types.compiled.d.ts",
@@ -60,9 +60,7 @@
     },
     "homepage": "https://github.com/arpadroid/context#readme",
     "devDependencies": {
+        "@arpadroid/module": "file:../module",
         "@babel/preset-env": "^8.1.5"
-    },
-    "peerDependencies": {
-        "@arpadroid/module": "file:../module"
     }
 }

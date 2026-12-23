@@ -28,7 +28,9 @@ const defaultServices = {
         getRoute: () => window.location.href,
         isPopState: () => false,
         off: event => console.warn(`Default router: 'off' method called for event '${event}'`),
-        on: event => console.warn(`Default router: 'on' method called for event '${event}'`)
+        on: event => {
+            console.warn(`Default router: 'on' method called for event '${event}'`);
+        }
     }
 };
 

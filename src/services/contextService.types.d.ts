@@ -8,9 +8,9 @@ export type ApiInterface = {
 };
 
 export type RouterInterface = {
-    go: (path: string) => Promise<string>;
+    go: (path: string) => Promise<string | Record<string, any>>;
     getRoute: () => string;
     isPopState: () => boolean;
-    off: (event: string) => void;
-    on: (event: string) => void;
+    off: (event: string, callback?: (...args: any[]) => void) => void;
+    on: (event: string, callback?: (...args: any[]) => void) => (() => void) | undefined;
 };
